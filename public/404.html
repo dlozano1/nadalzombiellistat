@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ca">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>404 · Nadal Zombie</title>
+    <meta name="robots" content="noindex" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Creepster&family=Rajdhani:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <style>
+      .not-found {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        padding: 40px 20px;
+        text-align: center;
+      }
+      .not-found__code {
+        font-family: var(--font-display);
+        font-size: clamp(5rem, 22vw, 13rem);
+        line-height: 0.8;
+        color: var(--green);
+        text-shadow: 0 0 50px rgba(125, 255, 122, 0.35), 6px 8px 0 var(--red-deep);
+      }
+      .not-found h1 {
+        margin: 10px 0 8px;
+        font-family: var(--font-display);
+        font-weight: 400;
+        font-size: clamp(1.6rem, 5vw, 2.6rem);
+        letter-spacing: 0.04em;
+      }
+      .not-found p {
+        max-width: 460px;
+        margin: 0 auto 24px;
+        color: var(--ash);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hazard-strip" aria-hidden="true"></div>
+    <main class="not-found">
+      <div>
+        <p class="not-found__code">404</p>
+        <h1>Aquesta tomba és buida</h1>
+        <p>
+          La pàgina que busques s'ha descompost o mai no va existir. Torna al
+          cementiri principal abans que surti la lluna.
+        </p>
+        <a class="btn btn--primary" href="/">← Tornar al llistat</a>
+      </div>
+    </main>
+  </body>
+</html>

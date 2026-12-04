@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ca">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nadal Zombie · Llistat de lliuraments</title>
+    <meta
+      name="description"
+      content="Aparador públic dels lliuraments de la pràctica web Nadal Zombie. Explora les webs publicades i les que encara han de sortir de la tomba."
+    />
+    <meta name="theme-color" content="#070a08" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Creepster&family=Rajdhani:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%98%A3%3C/text%3E%3C/svg%3E"
+    />
+  </head>
+  <body class="page-public">
+    <canvas id="snow" aria-hidden="true"></canvas>
+    <div class="hazard-strip" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="wrap">
+        <p class="eyebrow">
+          <strong>☣ Zona infectada</strong> · Lliuraments de la pràctica web
+        </p>
+        <h1 class="hero__title">
+          <span class="title-nadal">Nadal</span>
+          <span class="title-zombie">Zombie</span>
+        </h1>
+        <p class="hero__sub">
+          L'aparador dels projectes publicats. Les webs han sobreviscut al brot:
+          <strong>obre-les, remena-les i deixa que et mosseguin</strong>.
+        </p>
+
+        <div class="stats" aria-live="polite">
+          <div class="stat">
+            <span class="stat__num" id="stat-total">—</span>
+            <span class="stat__label">Supervivents</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num" id="stat-published">—</span>
+            <span class="stat__label">Webs en línia</span>
+          </div>
+          <div class="stat stat--pending">
+            <span class="stat__num" id="stat-pending">—</span>
+            <span class="stat__label">Encara al cau</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track" id="ticker-track">
+        <span>☣ Brot actiu</span> · Nadal Zombie · Lliuraments 2026 ·
+        <span>❄ No alimenteu els servidors</span> · Webs en directe ·
+        <span>☣ Quarantena digital</span> · Inspecciona les ànimes digitals ·
+        <span>❄ Supervivents confirmats</span> ·&nbsp;
+      </div>
+    </div>
+
+    <main class="wrap">
+      <section class="toolbar" aria-label="Cercar i filtrar lliuraments">
+        <div class="search">
+          <span class="search__icon" aria-hidden="true">⌕</span>
+          <label class="sr-only" for="search-input">Cercar per nom</label>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Cerca un supervivent pel nom…"
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </div>
+
+        <div class="filters" role="group" aria-label="Filtre per estat">
+          <button class="pill" type="button" data-filter="all" aria-pressed="true">
+            Tots
+          </button>
+          <button class="pill" type="button" data-filter="published" aria-pressed="false">
+            En línia
+          </button>
+          <button class="pill pill--ghost" type="button" data-filter="pending" aria-pressed="false">
+            Pendents
+          </button>
+          <button class="icon-btn" type="button" id="refresh-btn" title="Torna a carregar el llistat">
+            ↻ Actualitza
+          </button>
+        </div>
+      </section>
+
+      <section class="grid" id="cards" aria-label="Llistat de lliuraments"></section>
+
+      <section class="empty" id="empty-state" hidden>
+        <span class="empty__icon" aria-hidden="true">☣</span>
+        <h3>Cap senyal de vida</h3>
+        <p id="empty-text">No hi ha cap alumne que coincideixi amb la cerca.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap site-footer__inner">
+        <p>
+          <span class="site-footer__meta">
+            <span class="dot" aria-hidden="true"></span>
+            Darrera actualització: <span id="updated-at">—</span>
+          </span>
+        </p>
+        <p>
+          Fet amb cervells i minestrone · <a href="/admin">Accés administració ☣</a>
+        </p>
+      </div>
+    </footer>
+
+    <dialog class="preview-dialog" id="preview-dialog">
+      <div class="preview-dialog__inner">
+        <header class="preview-dialog__head">
+          <div class="preview-dialog__title">
+            <span class="tag">Vista prèvia en directe</span>
+            <h2 id="dialog-title">—</h2>
+          </div>
+          <div class="preview-dialog__actions">
+            <a
+              class="btn btn--primary"
+              id="dialog-open"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Obrir web ↗
+            </a>
+            <button class="btn btn--ghost" type="button" id="dialog-close">
+              Tancar ✕
+            </button>
+          </div>
+        </header>
+        <div class="preview-dialog__frame">
+          <iframe
+            id="dialog-frame"
+            title="Vista prèvia de la web"
+            sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals"
+            referrerpolicy="no-referrer"
+          ></iframe>
+        </div>
+        <p class="preview-dialog__hint">
+          Si la pàgina no es veu bé, potser bloqueja l'encastament. Fes servir
+          «Obrir web» per visitar-la directament.
+        </p>
+      </div>
+    </dialog>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>

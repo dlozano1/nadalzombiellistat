@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ca">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Administració · Nadal Zombie</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#070a08" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Creepster&family=Rajdhani:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%98%A3%3C/text%3E%3C/svg%3E"
+    />
+  </head>
+  <body class="admin-body">
+    <div class="hazard-strip" aria-hidden="true"></div>
+
+    <header class="admin-header">
+      <div class="wrap admin-header__inner">
+        <a class="brand" href="/">
+          <span class="brand__mark" aria-hidden="true">☣</span>
+          <span class="brand__text">
+            <strong>Nadal Zombie</strong>
+            <span>Panell d'administració</span>
+          </span>
+        </a>
+        <div class="admin-header__actions">
+          <a class="btn btn--ghost btn--sm" href="/">← Vista pública</a>
+          <button class="btn btn--ghost btn--sm" type="button" id="logout-btn" hidden>
+            Tancar sessió
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap admin-main">
+      <section id="login-view" class="login-view" aria-labelledby="login-title">
+        <form class="login-card" id="login-form" novalidate>
+          <span class="login-card__icon" aria-hidden="true">☣</span>
+          <h1 id="login-title">Zona restringida</h1>
+          <p>Només personal autoritzat pot obrir les portes del cau.</p>
+
+          <div class="field">
+            <label for="username">Usuari</label>
+            <input
+              id="username"
+              name="username"
+              type="text"
+              autocomplete="username"
+              required
+              spellcheck="false"
+            />
+          </div>
+
+          <div class="field">
+            <label for="password">Contrasenya</label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              required
+            />
+          </div>
+
+          <button class="btn btn--primary" type="submit" id="login-btn">
+            Entrar al cau
+          </button>
+          <p class="form-error" id="login-error" role="alert"></p>
+
+          <p class="login-card__foot">
+            <a href="/">← Torna a la vista pública</a>
+          </p>
+        </form>
+      </section>
+
+      <section id="panel-view" aria-labelledby="panel-title" hidden>
+        <h1 class="admin-title" id="panel-title">Centre de control del brot</h1>
+        <p class="admin-sub">
+          Importa el full de lliuraments i la vista pública es refrescarà a l'instant.
+          Darrera actualització: <span id="admin-updated">—</span>
+        </p>
+
+        <div class="upload-grid">
+          <label class="dropzone" id="dropzone" for="file-input">
+            <span class="dropzone__icon" aria-hidden="true">⬆</span>
+            <strong>Arrossega l'Excel aquí</strong>
+            <small>o fes clic per triar un fitxer .xlsx (màxim 8 MB)</small>
+            <input
+              type="file"
+              id="file-input"
+              accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+            />
+          </label>
+
+          <aside class="upload-hint">
+            <h3>Protocol d'importació</h3>
+            <ol>
+              <li>El full ha de tenir les columnes <strong>Nom i cognoms</strong> i <strong>URL de la web publicada</strong>.</li>
+              <li>Les files d'instruccions de dalt s'ignoren automàticament.</li>
+              <li>Pujar un Excel <strong>substitueix</strong> el llistat actual.</li>
+              <li>Les URLs buides es mostren com a pendents a la vista pública.</li>
+            </ol>
+            <p>Consell: comprova els enllaços després d'importar per detectar webs que no responen.</p>
+          </aside>
+        </div>
+
+        <p class="upload-status" id="upload-status" role="status" aria-live="polite"></p>
+
+        <section class="panel" aria-labelledby="list-title">
+          <div class="panel__head">
+            <h2 id="list-title">Supervivents <span id="panel-count">(0)</span></h2>
+
+            <div class="admin-stats" aria-live="polite">
+              <span class="mini-stat">Total <strong id="mini-total">0</strong></span>
+              <span class="mini-stat">En línia <strong id="mini-published">0</strong></span>
+              <span class="mini-stat">Pendents <strong id="mini-pending">0</strong></span>
+            </div>
+
+            <div class="row-actions">
+              <button class="btn btn--primary btn--sm" type="button" id="check-btn">
+                ⚡ Comprova enllaços
+              </button>
+              <button class="btn btn--danger btn--sm" type="button" id="clear-btn">
+                ☣ Buida el llistat
+              </button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Alumne</th>
+                  <th scope="col">URL publicada</th>
+                  <th scope="col">Estat</th>
+                  <th scope="col">Accions</th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="/admin.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,86 @@
+{
+  "updatedAt": "2026-12-04T14:31:02.877Z",
+  "sourceFile": "Nadal_Zombie_lliurament.xlsx",
+  "entries": [
+    {
+      "id": "alberola-i-grau-claudi",
+      "name": "Alberola i Grau, Claudi",
+      "url": ""
+    },
+    {
+      "id": "aurich-cabarroques-marcal",
+      "name": "Aurich Cabarroques, Marçal",
+      "url": "https://marsalaurich.github.io/Nadal-Zombie/"
+    },
+    {
+      "id": "calvet-busquets-jordi",
+      "name": "Calvet Busquets, Jordi",
+      "url": "https://jordicalvet-boop.github.io/practica-web2/"
+    },
+    {
+      "id": "casco-salinas-kimberly-daniela",
+      "name": "Casco Salinas, Kimberly Daniela",
+      "url": "https://danielacasco.github.io/nadal-zombie/"
+    },
+    {
+      "id": "delgado-lozano-dylan",
+      "name": "Delgado Lozano, Dylan",
+      "url": "https://ddelgado-spec.github.io/Nadal-Zombie/"
+    },
+    {
+      "id": "hounchou-faiz-hamza",
+      "name": "Hounchou Faiz, Hamza",
+      "url": "https://hamza-ssj3.github.io/nadal-zombie/"
+    },
+    {
+      "id": "laso-leva-gonzalo",
+      "name": "Laso Leva, Gonzalo",
+      "url": "https://glasoleva-inspladelestany.github.io/nadal-zombie/"
+    },
+    {
+      "id": "lunar-pla-pau",
+      "name": "Lunar Pla, Pau",
+      "url": "https://plunar14.github.io/Nadal-Zombie/"
+    },
+    {
+      "id": "mas-balado-jorge",
+      "name": "Mas Balado, Jorge",
+      "url": ""
+    },
+    {
+      "id": "okipnyy-gutsul-david",
+      "name": "Okipnyy Gutsul, David",
+      "url": "https://davidokipnyy-bit.github.io/nadal-zombie/"
+    },
+    {
+      "id": "pairo-serra-arnau",
+      "name": "Pairó Serra, Arnau",
+      "url": "https://arnaupairo.github.io/Nadal-Zombie/"
+    },
+    {
+      "id": "pons-fontanils-gerard",
+      "name": "Pons Fontanils, Gerard",
+      "url": "https://gerardpons-sketch.github.io/Nadal-Zonbie/"
+    },
+    {
+      "id": "prat-i-vilarrasa-nil",
+      "name": "Prat i Vilarrasa, Nil",
+      "url": "https://nilprat-cloud.github.io/NZ/"
+    },
+    {
+      "id": "rosales-jared",
+      "name": "Rosales, Jared",
+      "url": "https://jaredrosales-art.github.io/NadalZombie/"
+    },
+    {
+      "id": "sauceda-garcia-edwar-josue",
+      "name": "Sauceda Garcia, Edwar Josue",
+      "url": "https://esauceda-lgtm.github.io/Nadal-Zombi/"
+    },
+    {
+      "id": "trabazos-soler-jan",
+      "name": "Trabazos Soler, Jan",
+      "url": "https://jantrabazos-a11y.github.io/practica-nadal-zombie/"
+    }
+  ]
+}
