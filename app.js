@@ -59,6 +59,22 @@ function domainOf(url) {
   }
 }
 
+/**
+ * Només acceptem http(s). Així, si algú edita el JSON a mà, una URL
+ * perillosa (javascript:, data:…) es tracta com a pendent.
+ */
+function safeUrl(raw) {
+  const value = String(raw == null ? '' : raw).trim();
+  if (!value) return '';
+  try {
+    const parsed = new URL(value);
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return '';
+    return parsed.href;
+  } catch (error) {
+    return '';
+  }
+}
+
 function formatDate(value) {
   if (!value) return 'mai';
   const date = new Date(value);
@@ -238,7 +254,7 @@ function renderCards() {
     els.empty.hidden = false;
     if (!state.entries.length) {
       els.emptyText.textContent =
-        'Encara no s\'ha importat cap llistat. L\'administrador ha de pujar el fitxer Excel des del panell.';
+        'Encara no s\'ha publicat cap llistat. Cal actualitzar el fitxer data/submissions.json des del panell d\'administració.';
     } else if (state.query) {
       els.emptyText.textContent = `Cap ànima anomenada «${state.query}» ronda per aquest cementiri.`;
     } else if (state.filter === 'pending') {
@@ -303,20 +319,37 @@ els.dialog.addEventListener('click', (event) => {
 async function loadEntries() {
   els.refresh.disabled = true;
   try {
-    const response = await fetch('/api/public/entries', {
+    const response = await fetch('./data/submissions.json', {
       headers: { Accept: 'application/json' },
       cache: 'no-store',
     });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
-    state.entries = Array.isArray(data.entries) ? data.entries : [];
-    state.stats = data.stats || { total: state.entries.length, published: 0, pending: 0 };
+
+    const rawEntries = Array.isArray(data.entries) ? data.entries : [];
+    state.entries = rawEntries
+      .filter((entry) => entry && typeof entry.name === 'string' && entry.name.trim())
+      .map((entry, index) => {
+        const url = safeUrl(entry.url);
+        return {
+          id: entry.id || `alumne-${index + 1}`,
+          name: entry.name,
+          url,
+          state: url ? 'published' : 'pending',
+        };
+      });
+
+    const total = state.entries.length;
+    const published = state.entries.filter((entry) => entry.state === 'published').length;
+    state.stats = { total, published, pending: total - published };
     state.updatedAt = data.updatedAt || null;
+
     renderStats();
     renderCards();
   } catch (error) {
     els.empty.hidden = false;
-    els.emptyText.textContent = 'No s\'ha pogut contactar amb el servidor. Torna-ho a provar d\'aquí a un moment.';
+    els.emptyText.textContent =
+      'No s\'ha pogut carregar el llistat. Comprova que existeixi el fitxer data/submissions.json.';
     els.cards.replaceChildren();
   } finally {
     els.refresh.disabled = false;

@@ -12,7 +12,7 @@
       href="https://fonts.googleapis.com/css2?family=Creepster&family=Rajdhani:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="./styles.css" />
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%98%A3%3C/text%3E%3C/svg%3E"
@@ -23,7 +23,7 @@
 
     <header class="admin-header">
       <div class="wrap admin-header__inner">
-        <a class="brand" href="/">
+        <a class="brand" href="./index.html">
           <span class="brand__mark" aria-hidden="true">☣</span>
           <span class="brand__text">
             <strong>Nadal Zombie</strong>
@@ -31,7 +31,7 @@
           </span>
         </a>
         <div class="admin-header__actions">
-          <a class="btn btn--ghost btn--sm" href="/">← Vista pública</a>
+          <a class="btn btn--ghost btn--sm" href="./index.html">← Vista pública</a>
           <button class="btn btn--ghost btn--sm" type="button" id="logout-btn" hidden>
             Tancar sessió
           </button>
@@ -75,7 +75,7 @@
           <p class="form-error" id="login-error" role="alert"></p>
 
           <p class="login-card__foot">
-            <a href="/">← Torna a la vista pública</a>
+            <a href="./index.html">← Torna a la vista pública</a>
           </p>
         </form>
       </section>
@@ -83,9 +83,19 @@
       <section id="panel-view" aria-labelledby="panel-title" hidden>
         <h1 class="admin-title" id="panel-title">Centre de control del brot</h1>
         <p class="admin-sub">
-          Importa el full de lliuraments i la vista pública es refrescarà a l'instant.
-          Darrera actualització: <span id="admin-updated">—</span>
+          Importa el full de lliuraments i prepara el JSON que alimenta la vista pública.
+          Publicat el <span id="admin-updated">—</span>.
         </p>
+
+        <div class="notice">
+          <strong>⚙ Mode estàtic (GitHub Pages)</strong>
+          <span>
+            Els canvis es fan al teu navegador i no es publiquen sols. Quan acabis,
+            descarrega <code>submissions.json</code>, substitueix
+            <code>data/submissions.json</code> al repositori i fes commit. El login
+            d'aquest panell és només una barrera visual, no una protecció real.
+          </span>
+        </div>
 
         <div class="upload-grid">
           <label class="dropzone" id="dropzone" for="file-input">
@@ -104,10 +114,10 @@
             <ol>
               <li>El full ha de tenir les columnes <strong>Nom i cognoms</strong> i <strong>URL de la web publicada</strong>.</li>
               <li>Les files d'instruccions de dalt s'ignoren automàticament.</li>
-              <li>Pujar un Excel <strong>substitueix</strong> el llistat actual.</li>
+              <li>Pujar un Excel <strong>substitueix</strong> el llistat actual de l'esborrany.</li>
               <li>Les URLs buides es mostren com a pendents a la vista pública.</li>
             </ol>
-            <p>Consell: comprova els enllaços després d'importar per detectar webs que no responen.</p>
+            <p>El fitxer Excel no es puja enlloc: es llegeix dins del teu navegador.</p>
           </aside>
         </div>
 
@@ -115,7 +125,10 @@
 
         <section class="panel" aria-labelledby="list-title">
           <div class="panel__head">
-            <h2 id="list-title">Supervivents <span id="panel-count">(0)</span></h2>
+            <h2 id="list-title">
+              Supervivents <span id="panel-count">(0)</span>
+              <span class="dirty-badge" id="dirty-badge" hidden>Canvis sense publicar</span>
+            </h2>
 
             <div class="admin-stats" aria-live="polite">
               <span class="mini-stat">Total <strong id="mini-total">0</strong></span>
@@ -124,11 +137,17 @@
             </div>
 
             <div class="row-actions">
-              <button class="btn btn--primary btn--sm" type="button" id="check-btn">
-                ⚡ Comprova enllaços
+              <button class="btn btn--primary btn--sm" type="button" id="download-btn">
+                ⬇ Descarrega submissions.json
+              </button>
+              <button class="btn btn--ghost btn--sm" type="button" id="copy-btn">
+                Copia el JSON
+              </button>
+              <button class="btn btn--ghost btn--sm" type="button" id="restore-btn">
+                ↺ Restaura
               </button>
               <button class="btn btn--danger btn--sm" type="button" id="clear-btn">
-                ☣ Buida el llistat
+                ☣ Buida
               </button>
             </div>
           </div>
@@ -147,11 +166,38 @@
             </table>
           </div>
         </section>
+
+        <section class="panel publish-panel" aria-labelledby="publish-title">
+          <div class="panel__head">
+            <h2 id="publish-title">Com publicar els canvis</h2>
+          </div>
+          <div class="panel__body">
+            <ol class="publish-steps">
+              <li>
+                <strong>Descarrega</strong> el fitxer amb el botó
+                «Descarrega submissions.json».
+              </li>
+              <li>
+                <strong>Substitueix</strong> <code>data/submissions.json</code> del
+                repositori pel fitxer descarregat (GitHub web, GitHub Desktop o Git).
+              </li>
+              <li>
+                <strong>Fes commit i push</strong> a la branca <code>main</code>.
+                GitHub Pages reconstruirà la vista pública en un parell de minuts.
+              </li>
+            </ol>
+            <p class="publish-note">
+              La vista pública llegeix aquest JSON directament: no hi ha cap servidor
+              ni base de dades.
+            </p>
+          </div>
+        </section>
       </section>
     </main>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <script src="/admin.js" defer></script>
+    <script src="./vendor/xlsx.full.min.js" defer></script>
+    <script src="./admin.js" defer></script>
   </body>
 </html>
